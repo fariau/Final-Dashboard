@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faria Usman | Internship Dashboard</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #020617 0%, #0f1729 50%, #1a0f3d 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-hover:hover {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(34, 211, 238, 0.3);
+            box-shadow: 0 20px 50px rgba(34, 211, 238, 0.15);
+        }
+
+        .project-card {
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .project-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .project-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .project-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow: 0 25px 50px rgba(34, 211, 238, 0.15);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(130deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+            transform: translateX(-100%);
+            transition: 0.8s;
+            z-index: 1;
+        }
+
+        .project-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Header Animation */
+        .header-glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Profile Image Animation */
+        .profile-img {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Badge Animation */
+        .badge {
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .level-badge {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .level-badge:hover::after {
+            left: 100%;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(34, 211, 238, 0.4);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(34, 211, 238, 0.6);
+        }
+
+        /* Text Gradient */
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Stat Card Hover */
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.4);
+        }
+
+        /* Icon Animation */
+        .icon-hover {
+            transition: all 0.3s ease;
+        }
+
+        .icon-hover:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* Footer Animation */
+        .footer-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #22d3ee, #3b82f6);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        /* Project Icon */
+        .project-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .icon-beginner {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+            color: #22c55e;
+        }
+
+        .icon-intermediate {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.1));
+            color: #eab308;
+        }
+
+        .icon-advanced {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+            color: #a855f7;
+        }
+    </style>
+</head>
+
+<body class="text-white px-4 py-8">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="text-center mb-20 relative">
+            <div
+                class="absolute left-1/2 top-0 -translate-x-1/2 w-[400px] h-[400px] bg-cyan-500/15 blur-[130px] rounded-full header-glow">
+            </div>
+
+            <div class="relative z-10">
+
+                <!-- Profile -->
+                <div
+                    class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-cyan-400 shadow-[0_0_50px_rgba(34,211,238,0.6)] profile-img relative bg-gradient-to-br from-cyan-400/30 to-blue-500/30 flex items-center justify-center">
+                    <i class="fas fa-user text-5xl text-cyan-400"></i>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-extrabold mt-8 leading-tight">
+                    <span class="gradient-text">Faria Usman</span>
+                </h1>
+
+                <p class="text-cyan-400 text-lg mt-4 tracking-[4px] uppercase font-semibold">
+                    Frontend Developer Intern
+                </p>
+
+                <p class="text-slate-300 text-base md:text-lg leading-8 max-w-2xl mx-auto mt-6 font-light">
+                    A showcase of <span class="text-cyan-400 font-semibold">beginner, intermediate, and advanced</span>
+                    level internship projects at <span class="text-blue-400 font-semibold">Nexe-Agent</span>
+                </p>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-4 gap-3 mt-12 max-w-4xl mx-auto">
+
+                    <div class="glass glass-hover stat-card px-4 py-3 rounded-xl text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold gradient-text">6</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">Total Projects</p>
+                    </div>
+
+                    <div class="glass glass-hover stat-card px-4 py-3 rounded-xl text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold text-green-400">2</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">Beginner</p>
+                    </div>
+
+                    <div class="glass glass-hover stat-card px-4 py-3 rounded-xl text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold text-yellow-400">2</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">Intermediate</p>
+                    </div>
+
+                    <div class="glass glass-hover stat-card px-4 py-3 rounded-xl text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold text-purple-400">2</h2>
+                        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">Advanced</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= INTERNSHIP INFO ================= -->
+
+        <div class="glass glass-hover rounded-[30px] p-8 md:p-12 mb-16 relative overflow-hidden">
+
+            <div class="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 blur-[100px] rounded-full"></div>
+            <div class="absolute bottom-0 left-0 w-60 h-60 bg-blue-500/10 blur-[100px] rounded-full"></div>
+            <div class="relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+
+                    <!-- Left -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-1 h-8 bg-gradient-to-b from-cyan-400 to-blue-500 rounded"></div>
+                            <p class="text-cyan-400 uppercase tracking-[4px] text-sm font-bold">
+                                Internship Details
+                            </p>
+                        </div>
+
+                        <h2 class="text-4xl md:text-5xl font-extrabold mt-4 gradient-text">
+                            Nexe-Agent Internship
+                        </h2>
+
+                        <p class="text-slate-300 text-lg leading-8 mt-6 max-w-3xl font-light">
+                            As a <span class="text-cyan-400 font-semibold">Frontend Developer Intern</span> at
+                            Nexe-Agent, I successfully completed all assigned frontend projects across beginner,
+                            intermediate, and advanced levels with <span class="text-blue-400 font-semibold">responsive
+                                modern UI development</span>.
+                        </p>
+
+                        <div class="flex gap-4 mt-8 flex-wrap">
+                            <div class="flex items-center gap-2 text-cyan-400">
+                                <i class="fas fa-check-circle"></i>
+                                <span>6 Projects Complete</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-green-400">
+                                <i class="fas fa-calendar"></i>
+                                <span>May 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-blue-400">
+                                <i class="fas fa-star"></i>
+                                <span>100% Success</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right -->
+                    <div class="glass rounded-3xl p-8 min-w-[300px] relative overflow-hidden">
+
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-cyan-500/10 blur-[80px] rounded-full"></div>
+
+                        <div class="relative z-10 space-y-6">
+
+                            <div class="border-b border-slate-700 pb-5">
+                                <p class="text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    Intern Name
+                                </p>
+                                <h3 class="text-2xl font-bold mt-2 gradient-text">
+                                    Faria Usman
+                                </h3>
+                            </div>
+
+                            <div class="border-b border-slate-700 pb-5">
+                                <p class="text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    Student ID
+                                </p>
+                                <h3 class="text-2xl font-bold mt-2 text-cyan-400 font-mono">
+                                    NXAB100010
+                                </h3>
+                            </div>
+
+                            <div class="border-b border-slate-700 pb-5">
+                                <p class="text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    Position
+                                </p>
+                                <h3 class="text-2xl font-bold mt-2">
+                                    Frontend Developer Intern
+                                </h3>
+                            </div>
+
+                            <div class="border-b border-slate-700 pb-5">
+                                <p class="text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    Duration
+                                </p>
+                                <h3 class="text-xl font-bold mt-2">
+                                    <i class="fas fa-calendar-alt text-cyan-400 mr-2"></i>1 May - 31 May 2026
+                                </h3>
+                            </div>
+
+                            <div>
+                                <p class="text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    Organization
+                                </p>
+                                <h3 class="text-2xl font-bold mt-2 text-blue-400">
+                                    <i class="fas fa-building mr-2"></i>Nexe-Agent
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PROJECTS SECTION ================= -->
+
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-1 h-10 bg-gradient-to-b from-cyan-400 to-blue-500 rounded"></div>
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    Featured Projects
+                </h2>
+            </div>
+        </div>
+
+        <!-- Projects Grid Container -->
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+
+            <!-- ================= PROJECT 1 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-beginner">
+                    <i class="fas fa-laptop"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-leaf mr-2"></i>Beginner Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Responsive Landing Page
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Modern responsive landing page with smooth scrolling and beautiful UI sections.
+                    Features multiple sections with engaging content and smooth animations.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Hero Section</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Features Grid</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Testimonials</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Footer</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Smooth Scroll</div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-1-landing-page-ruby.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-1-Landing-Page" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ================= PROJECT 2 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-beginner">
+                    <i class="fas fa-cube"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-leaf mr-2"></i>Beginner Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Animated UI Components
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Interactive UI components with smooth animations using Framer Motion.
+                    Includes multiple components with engaging micro-interactions.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Modal</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Sidebar</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Accordion</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i>Framer Motion</div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-2-animated-ui-component.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-2-Animated-UI-Component" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- ================= PROJECT 3 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-intermediate">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-star mr-2"></i>Intermediate Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Admin Dashboard UI
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Professional dashboard UI with interactive charts and dark/light mode toggle.
+                    Includes sidebar navigation and data visualization.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Sidebar Navigation
+                    </div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Charts</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Table with
+                        Pagination
+                    </div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Dark / Light Mode
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-3-admin-dashboard-ui.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-3-Admin-Dashboard-UI" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- ================= PROJECT 4 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-intermediate">
+                    <i class="fas fa-edit"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-star mr-2"></i>Intermediate Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Multi-Step Form
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Multi-step form with validation and localStorage save functionality.
+                    Includes smooth transitions with responsive design.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Step Navigation
+                    </div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i>Validation</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-yellow-400"></i> Save progress in
+                        localStorage</div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-4-multi-step-form.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-4-Multi-Step-Form" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- ================= PROJECT 5 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-advanced">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-rocket mr-2"></i>Advanced Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Component Library
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Reusable component library with modern responsive UI system.
+                    Complete documentation and multiple component variations.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Buttons</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Cards</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Inputs</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Toasts</div>
+                    <div class="flex items-center gap-2 col-span-2"><i
+                            class="fas fa-check text-purple-400"></i>Documentation Page</div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-5-component-library.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-5-Component-Library" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- ================= PROJECT 6 ================= -->
+
+            <div class="project-card glass rounded-[28px] p-8 md:p-12 relative z-20">
+
+                <div class="project-icon icon-advanced">
+                    <i class="fas fa-signal"></i>
+                </div>
+
+                <div class="inline-block mb-6">
+                    <span
+                        class="level-badge bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-rocket mr-2"></i>Advanced Level
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-bold mb-4 gradient-text">
+                    Real-time UI
+                </h2>
+
+                <p class="text-slate-400 text-base leading-7 mb-6 font-light max-w-3xl">
+                    Real-time notification system connected with WebSocket backend.
+                    Live data synchronization with auto-refresh capabilities.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-8 text-slate-300 text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>WebSocket Backend
+                    </div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Live Notifications
+                    </div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i>Auto Refresh</div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="https://task-6-real-time-ui.vercel.app/" target="_blank"
+                        class="btn bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-bold px-8 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+
+                    <a href="https://github.com/fariau/Task-6-Real-time-UI" target="_blank"
+                        class="btn border-2 border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 px-8 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+
+        <div class="glass glass-hover rounded-[28px] p-8 md:p-12 text-center relative overflow-hidden">
+
+            <div class="absolute top-0 right-0 w-60 h-60 bg-cyan-500/10 blur-[100px] rounded-full"></div>
+
+            <div class="relative z-10">
+
+                <h3 class="text-3xl font-bold mb-4 gradient-text">Thank You! 🎉</h3>
+                <p class="text-slate-400 text-lg mb-8 font-light">
+                    All projects successfully completed at <span class="text-cyan-400 font-semibold">Nexe-Agent</span>
+                </p>
+
+                <div class="flex justify-center gap-6 mb-8">
+                    <a href="https://github.com/fariau" target="_blank"
+                        class="icon-hover text-2xl text-cyan-400 hover:text-cyan-300" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/faria-usman-856415309?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                        target="_blank" class="icon-hover text-2xl text-blue-400 hover:text-blue-300" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+                <p class="text-slate-500 text-sm font-light">
+                    © 2026 Faria Usman. Internship Dashboard by <span
+                        class="text-cyan-400 font-semibold">Nexe-Agent</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
